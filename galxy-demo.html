@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>GALXY — Slot Demo</title>
+<style>
+:root{--gold:#e9c76a;--gold2:#9c762b;--bg:#090909;--panel:#17140e;--muted:#b9ad91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29200d 0,#090909 55%);color:#f7f0df;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:520px;margin:auto;padding:18px 15px 38px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #59451c;padding:7px 2px 16px}
+.logo{font-size:30px;letter-spacing:5px;font-weight:900;color:var(--gold);text-shadow:0 0 20px #a67c2b}.pill{border:1px solid var(--gold2);color:var(--gold);border-radius:30px;padding:6px 12px;font-size:11px;letter-spacing:2px}
+.hero{text-align:center;padding:30px 12px 20px}.crown{font-size:42px;color:var(--gold);text-shadow:0 0 22px #bd8e2f}.hero h1{margin:5px 0;color:var(--gold);font-size:29px;letter-spacing:4px}.hero p{margin:0;color:var(--muted);font-size:12px;letter-spacing:2px}
+.card{background:linear-gradient(145deg,#211b10,#100f0c);border:1px solid #705421;border-radius:18px;padding:17px;box-shadow:0 12px 35px #0008;margin:14px 0}
+.balance{text-align:center}.label{font-size:11px;letter-spacing:2px;color:var(--gold)}.points{font-size:32px;font-weight:800;margin:4px 0}.note{font-size:11px;color:var(--muted)}
+h2{font-size:15px;letter-spacing:2px;color:var(--gold);margin:0 0 13px}
+.reels{display:flex;gap:9px;justify-content:center;background:#080808;border:1px solid #7d5b1e;border-radius:13px;padding:16px 8px;margin:14px 0}
+.reel{width:29%;max-width:105px;height:85px;display:grid;place-items:center;background:linear-gradient(#f6e4a8,#b68b38 45%,#f1d98d);border-radius:9px;color:#1b1408;font-size:42px;box-shadow:inset 0 0 12px #fff8}
+.controls{display:flex;gap:9px}.controls button{flex:1}
+button{border:0;border-radius:12px;padding:13px 15px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.primary{background:linear-gradient(110deg,#9b7022,#f2d987,#a77c2b);color:#171006;box-shadow:0 5px 18px #a77c2b44}
+.secondary{background:#282319;color:var(--gold);border:1px solid #6d5221}
+button:disabled{opacity:.45;cursor:not-allowed}
+.message{text-align:center;min-height:25px;color:#f1d78d;font-size:13px;margin-top:12px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px}.game{background:#0c0b09;border:1px solid #59451c;border-radius:12px;padding:14px 8px;text-align:center}.game .art{font-size:32px}.game b{display:block;color:var(--gold);font-size:12px;margin-top:6px}
+.footer{text-align:center;color:#92866b;font-size:11px;line-height:1.6;margin-top:22px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div class="logo">✦ GALXY</div><div class="pill">DEMO ONLY</div></header>
+  <section class="hero"><div class="crown">♛</div><h1>GALXY</h1><p>LUXURY SLOT EXPERIENCE</p></section>
+  <section class="card balance">
+    <div class="label">SALDO POIN DEMO</div><div class="points" id="points">10.000</div>
+    <div class="note">Poin virtual untuk simulasi • tidak memiliki nilai uang</div>
+  </section>
+  <section class="card">
+    <h2>✦ GOLDEN SPIN</h2>
+    <div class="reels" aria-label="Hasil permainan demo">
+      <div class="reel" id="r1">💎</div><div class="reel" id="r2">👑</div><div class="reel" id="r3">🔔</div>
+    </div>
+    <div class="controls"><button class="primary" id="spin">PUTAR DEMO</button><button class="secondary" id="reset">RESET</button></div>
+    <div class="message" id="message">Tekan PUTAR DEMO untuk mencoba.</div>
+    <div class="note" style="text-align:center">Setiap putaran memakai 100 poin demo. Kombinasi sama memberi poin simulasi.</div>
+  </section>
+  <section class="card">
+    <h2>✦ PILIHAN PERMAINAN</h2>
+    <div class="games">
+      <div class="game"><div class="art">🏺</div><b>GOLDEN PHARAOH</b></div>
+      <div class="game"><div class="art">💎</div><b>GOLDEN GEMS</b></div>
+      <div class="game"><div class="art">👑</div><b>ROYAL CROWN</b></div>
+      <div class="game"><div class="art">🔔</div><b>LUCKY BELLS</b></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>✦ INFORMASI & KONTAK</h2>
+    <div class="note">Website GALXY ini merupakan demo hiburan. Tambahkan informasi usaha dan kontak resmi di bagian ini sebelum dipublikasikan.</div>
+  </section>
+  <footer class="footer">GALXY • SIMULASI GRATIS<br>Tanpa deposit, taruhan uang asli, penarikan dana, atau hadiah bernilai uang.</footer>
+</main>
+<script>
+let points=10000, busy=false;
+const symbols=["💎","👑","🔔","⭐","🍀","🏆"];
+const $=id=>document.getElementById(id);
+function showPoints(){$("points").textContent=points.toLocaleString("id-ID")}
+$("spin").addEventListener("click",()=>{
+ if(busy||points<100)return;
+ busy=true;points-=100;showPoints();$("spin").disabled=true;$("message").textContent="Memutar...";
+ let ticks=0;
+ const timer=setInterval(()=>{
+  ["r1","r2","r3"].forEach(id=>$(id).textContent=symbols[Math.floor(Math.random()*symbols.length)]);
+  ticks++;
+  if(ticks>=12){
+   clearInterval(timer);
+   const result=[1,2,3].map(()=>symbols[Math.floor(Math.random()*symbols.length)]);
+   ["r1","r2","r3"].forEach((id,i)=>$(id).textContent=result[i]);
+   if(result[0]===result[1]&&result[1]===result[2]){points+=500;$("message").textContent="Tiga simbol sama! +500 poin demo."}
+   else if(result[0]===result[1]||result[1]===result[2]||result[0]===result[2]){points+=150;$("message").textContent="Dua simbol sama! +150 poin demo."}
+   else $("message").textContent="Belum cocok. Coba lagi dalam mode demo.";
+   showPoints();busy=false;$("spin").disabled=false;
+  }
+ },85);
+});
+$("reset").addEventListener("click",()=>{if(busy)return;points=10000;showPoints();$("message").textContent="Poin demo direset ke 10.000."});
+</script>
+</body>
+</html>
